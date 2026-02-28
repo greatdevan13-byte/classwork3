@@ -1,23 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import LightSwitch from "./child";   // import child component
 
 function App() {
+  const [isLightOn, setIsLightOn] = useState(false);
+
+  function toggleLight() {
+    setIsLightOn(!isLightOn);
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div
+      className="d-flex justify-content-center align-items-center vh-100"
+      style={{
+        backgroundColor: isLightOn ? "#fff3cd" : "#343a40",
+        transition: "0.4s"
+      }}
+    >
+      <div className="card text-center p-4 shadow" style={{ width: "350px" }}>
+        <h3 className={isLightOn ? "text-dark" : "text-dark"}>
+          {isLightOn ? "The room is bright" : "The room is dark"}
+        </h3>
+
+        <div className="mt-3">
+          <LightSwitch 
+            isOn={isLightOn} 
+            toggleLight={toggleLight} 
+          />
+        </div>
+      </div>
     </div>
   );
 }
